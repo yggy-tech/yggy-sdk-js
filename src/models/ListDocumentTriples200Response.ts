@@ -34,11 +34,23 @@ export interface ListDocumentTriples200Response {
      */
     triples: Array<ListDocumentTriples200ResponseTriplesInner>;
     /**
-     * 
+     * Triples in this page
      * @type {number}
      * @memberof ListDocumentTriples200Response
      */
     count: number;
+    /**
+     * True when more triples follow this page
+     * @type {boolean}
+     * @memberof ListDocumentTriples200Response
+     */
+    hasMore: boolean;
+    /**
+     * Pass as `offset` to read the next page
+     * @type {number}
+     * @memberof ListDocumentTriples200Response
+     */
+    nextOffset?: number;
 }
 
 /**
@@ -47,6 +59,7 @@ export interface ListDocumentTriples200Response {
 export function instanceOfListDocumentTriples200Response(value: object): value is ListDocumentTriples200Response {
     if (!('triples' in value) || value['triples'] === undefined) return false;
     if (!('count' in value) || value['count'] === undefined) return false;
+    if (!('hasMore' in value) || value['hasMore'] === undefined) return false;
     return true;
 }
 
@@ -62,6 +75,8 @@ export function ListDocumentTriples200ResponseFromJSONTyped(json: any, ignoreDis
         
         'triples': ((json['triples'] as Array<any>).map(ListDocumentTriples200ResponseTriplesInnerFromJSON)),
         'count': json['count'],
+        'hasMore': json['hasMore'],
+        'nextOffset': json['nextOffset'] == null ? undefined : json['nextOffset'],
     };
 }
 
@@ -78,6 +93,8 @@ export function ListDocumentTriples200ResponseToJSONTyped(value?: ListDocumentTr
         
         'triples': ((value['triples'] as Array<any>).map(ListDocumentTriples200ResponseTriplesInnerToJSON)),
         'count': value['count'],
+        'hasMore': value['hasMore'],
+        'nextOffset': value['nextOffset'],
     };
 }
 

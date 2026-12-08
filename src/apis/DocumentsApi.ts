@@ -15,17 +15,20 @@
 
 import * as runtime from '../runtime';
 import type {
+  AppErrorResponse,
   DeleteDocument200Response,
   GetDocumentStatus200Response,
   ListDocumentTriples200Response,
   ListDocuments200Response,
   ListDocuments200ResponseDocumentsInner,
-  ListProjects400Response,
   RetryDocument202Response,
   UploadDocument202Response,
   UploadDocument400Response,
+  UploadDocumentRequestSourceCreatedAt,
 } from '../models/index';
 import {
+    AppErrorResponseFromJSON,
+    AppErrorResponseToJSON,
     DeleteDocument200ResponseFromJSON,
     DeleteDocument200ResponseToJSON,
     GetDocumentStatus200ResponseFromJSON,
@@ -36,14 +39,14 @@ import {
     ListDocuments200ResponseToJSON,
     ListDocuments200ResponseDocumentsInnerFromJSON,
     ListDocuments200ResponseDocumentsInnerToJSON,
-    ListProjects400ResponseFromJSON,
-    ListProjects400ResponseToJSON,
     RetryDocument202ResponseFromJSON,
     RetryDocument202ResponseToJSON,
     UploadDocument202ResponseFromJSON,
     UploadDocument202ResponseToJSON,
     UploadDocument400ResponseFromJSON,
     UploadDocument400ResponseToJSON,
+    UploadDocumentRequestSourceCreatedAtFromJSON,
+    UploadDocumentRequestSourceCreatedAtToJSON,
 } from '../models/index';
 
 export interface DeleteDocumentRequest {
@@ -73,6 +76,8 @@ export interface GetDocumentStatusRequest {
 export interface ListDocumentTriplesRequest {
     projectId: string;
     id: string;
+    limit?: number;
+    offset?: number | null;
     xYggyOrganizationId?: string | null;
 }
 
@@ -87,6 +92,8 @@ export interface ListDocumentsRequest {
     sortDir?: ListDocumentsSortDirEnum;
     q?: string;
     folderId?: string;
+    sourceKind?: ListDocumentsSourceKindEnum;
+    originSystem?: string;
     noteKind?: ListDocumentsNoteKindEnum;
     xYggyOrganizationId?: string | null;
 }
@@ -119,9 +126,14 @@ export interface UploadDocumentRequest {
     title?: string;
     source?: string;
     originSystem?: string;
+    sourceCreatedAt?: UploadDocumentRequestSourceCreatedAt;
+    externalId?: string;
+    metadata?: string;
     projectId2?: string;
+    extractionScope?: UploadDocumentExtractionScopeEnum;
     desiredTier?: UploadDocumentDesiredTierEnum;
     inferenceMode?: UploadDocumentInferenceModeEnum;
+    onboarding?: UploadDocumentOnboardingEnum;
 }
 
 /**
@@ -386,7 +398,7 @@ export class DocumentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve all triples that have been extracted from the specified document.
+     * Retrieve the triples extracted from the specified document, up to `limit` per request (at most 2000, the default). When `hasMore` is true, pass `nextOffset` as `offset` to read the next page. Pages are in a stable order.
      * Get triples extracted from a document (project-scoped)
      */
     async listDocumentTriplesRaw(requestParameters: ListDocumentTriplesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDocumentTriples200Response>> {
@@ -405,6 +417,14 @@ export class DocumentsApi extends runtime.BaseAPI {
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -440,7 +460,7 @@ export class DocumentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve all triples that have been extracted from the specified document.
+     * Retrieve the triples extracted from the specified document, up to `limit` per request (at most 2000, the default). When `hasMore` is true, pass `nextOffset` as `offset` to read the next page. Pages are in a stable order.
      * Get triples extracted from a document (project-scoped)
      */
     async listDocumentTriples(requestParameters: ListDocumentTriplesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDocumentTriples200Response> {
@@ -496,6 +516,14 @@ export class DocumentsApi extends runtime.BaseAPI {
 
         if (requestParameters['folderId'] != null) {
             queryParameters['folderId'] = requestParameters['folderId'];
+        }
+
+        if (requestParameters['sourceKind'] != null) {
+            queryParameters['sourceKind'] = requestParameters['sourceKind'];
+        }
+
+        if (requestParameters['originSystem'] != null) {
+            queryParameters['originSystem'] = requestParameters['originSystem'];
         }
 
         if (requestParameters['noteKind'] != null) {
@@ -812,8 +840,24 @@ export class DocumentsApi extends runtime.BaseAPI {
             formParams.append('originSystem', requestParameters['originSystem'] as any);
         }
 
+        if (requestParameters['sourceCreatedAt'] != null) {
+            formParams.append('sourceCreatedAt', new Blob([JSON.stringify(UploadDocumentRequestSourceCreatedAtToJSON(requestParameters['sourceCreatedAt']))], { type: "application/json", }));
+                    }
+
+        if (requestParameters['externalId'] != null) {
+            formParams.append('externalId', requestParameters['externalId'] as any);
+        }
+
+        if (requestParameters['metadata'] != null) {
+            formParams.append('metadata', requestParameters['metadata'] as any);
+        }
+
         if (requestParameters['projectId2'] != null) {
             formParams.append('projectId', requestParameters['projectId2'] as any);
+        }
+
+        if (requestParameters['extractionScope'] != null) {
+            formParams.append('extractionScope', requestParameters['extractionScope'] as any);
         }
 
         if (requestParameters['desiredTier'] != null) {
@@ -822,6 +866,10 @@ export class DocumentsApi extends runtime.BaseAPI {
 
         if (requestParameters['inferenceMode'] != null) {
             formParams.append('inferenceMode', requestParameters['inferenceMode'] as any);
+        }
+
+        if (requestParameters['onboarding'] != null) {
+            formParams.append('onboarding', requestParameters['onboarding'] as any);
         }
 
 
@@ -890,6 +938,33 @@ export type ListDocumentsSortDirEnum = typeof ListDocumentsSortDirEnum[keyof typ
 /**
  * @export
  */
+export const ListDocumentsSourceKindEnum = {
+    Chat: 'CHAT',
+    Confluence: 'CONFLUENCE',
+    Connector: 'CONNECTOR',
+    Forwarded: 'FORWARDED',
+    Github: 'GITHUB',
+    Gitlab: 'GITLAB',
+    Gmail: 'GMAIL',
+    GoogleDrive: 'GOOGLE_DRIVE',
+    Hubspot: 'HUBSPOT',
+    Jira: 'JIRA',
+    Linear: 'LINEAR',
+    Link: 'LINK',
+    Mcp: 'MCP',
+    MicrosoftDrive: 'MICROSOFT_DRIVE',
+    Notion: 'NOTION',
+    Outlook: 'OUTLOOK',
+    Salesforce: 'SALESFORCE',
+    Seed: 'SEED',
+    Shared: 'SHARED',
+    Slack: 'SLACK',
+    Upload: 'UPLOAD'
+} as const;
+export type ListDocumentsSourceKindEnum = typeof ListDocumentsSourceKindEnum[keyof typeof ListDocumentsSourceKindEnum];
+/**
+ * @export
+ */
 export const ListDocumentsNoteKindEnum = {
     Capture: 'capture',
     Daily: 'daily',
@@ -905,6 +980,13 @@ export const UploadDocumentNoteKindEnum = {
     Note: 'note'
 } as const;
 export type UploadDocumentNoteKindEnum = typeof UploadDocumentNoteKindEnum[keyof typeof UploadDocumentNoteKindEnum];
+/**
+ * @export
+ */
+export const UploadDocumentExtractionScopeEnum = {
+    Systems: 'systems'
+} as const;
+export type UploadDocumentExtractionScopeEnum = typeof UploadDocumentExtractionScopeEnum[keyof typeof UploadDocumentExtractionScopeEnum];
 /**
  * @export
  */
@@ -925,3 +1007,11 @@ export const UploadDocumentInferenceModeEnum = {
     Hybrid: 'hybrid'
 } as const;
 export type UploadDocumentInferenceModeEnum = typeof UploadDocumentInferenceModeEnum[keyof typeof UploadDocumentInferenceModeEnum];
+/**
+ * @export
+ */
+export const UploadDocumentOnboardingEnum = {
+    True: 'true',
+    False: 'false'
+} as const;
+export type UploadDocumentOnboardingEnum = typeof UploadDocumentOnboardingEnum[keyof typeof UploadDocumentOnboardingEnum];
