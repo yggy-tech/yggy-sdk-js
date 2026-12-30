@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ListProjects200ResponseProjectsInnerStorage } from './ListProjects200ResponseProjectsInnerStorage';
+import {
+    ListProjects200ResponseProjectsInnerStorageFromJSON,
+    ListProjects200ResponseProjectsInnerStorageFromJSONTyped,
+    ListProjects200ResponseProjectsInnerStorageToJSON,
+    ListProjects200ResponseProjectsInnerStorageToJSONTyped,
+} from './ListProjects200ResponseProjectsInnerStorage';
+import type { ListProjects200ResponseProjectsInnerFingerprintInner } from './ListProjects200ResponseProjectsInnerFingerprintInner';
+import {
+    ListProjects200ResponseProjectsInnerFingerprintInnerFromJSON,
+    ListProjects200ResponseProjectsInnerFingerprintInnerFromJSONTyped,
+    ListProjects200ResponseProjectsInnerFingerprintInnerToJSON,
+    ListProjects200ResponseProjectsInnerFingerprintInnerToJSONTyped,
+} from './ListProjects200ResponseProjectsInnerFingerprintInner';
+
 /**
  * 
  * @export
@@ -44,6 +59,18 @@ export interface ListProjects200ResponseProjectsInner {
      */
     color: string;
     /**
+     * Shown in place of the initials; null shows the initials
+     * @type {string}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    icon: ListProjects200ResponseProjectsInnerIconEnum | null;
+    /**
+     * Path of the uploaded image, shown before icon and initials; null without one
+     * @type {string}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    image: string | null;
+    /**
      * 
      * @type {string}
      * @memberof ListProjects200ResponseProjectsInner
@@ -61,6 +88,12 @@ export interface ListProjects200ResponseProjectsInner {
      * @memberof ListProjects200ResponseProjectsInner
      */
     kind?: ListProjects200ResponseProjectsInnerKindEnum;
+    /**
+     * Who in the organization can see that this project exists. `private` (the default): only project members and organization owners and admins. `public`: every organization member sees its name in the project list, but only members can open it. A personal project (My space) is always `private`.
+     * @type {string}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    visibility: ListProjects200ResponseProjectsInnerVisibilityEnum;
     /**
      * 
      * @type {string}
@@ -92,6 +125,12 @@ export interface ListProjects200ResponseProjectsInner {
      */
     entityMergeMode?: ListProjects200ResponseProjectsInnerEntityMergeModeEnum;
     /**
+     * True when the rule for unused projects never archives this one
+     * @type {boolean}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    neverArchive?: boolean;
+    /**
      * 
      * @type {string}
      * @memberof ListProjects200ResponseProjectsInner
@@ -104,34 +143,110 @@ export interface ListProjects200ResponseProjectsInner {
      */
     updatedAt?: string;
     /**
-     * 
+     * Documents in the project. Null when `isMember` is false: a public project's numbers are for its members only.
      * @type {number}
      * @memberof ListProjects200ResponseProjectsInner
      */
-    documentCount: number;
+    documentCount: number | null;
+    /**
+     * Relations (triples) in the project. Null when `isMember` is false: a public project's numbers are for its members only. Also null while it is archived.
+     * @type {number}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    tripleCount: number | null;
+    /**
+     * Entities in the project. Null when `isMember` is false: a public project's numbers are for its members only. Also null while it is archived.
+     * @type {number}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    entityCount: number | null;
+    /**
+     * The project's biggest groups, up to 6, largest first, without names or ids. An empty list for a project without entities; null while the project's groups are being prepared, when your organization has no groups to read, and when `isMember` is false.
+     * @type {Array<ListProjects200ResponseProjectsInnerFingerprintInner>}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    fingerprint: Array<ListProjects200ResponseProjectsInnerFingerprintInner> | null;
     /**
      * 
-     * @type {number}
+     * @type {ListProjects200ResponseProjectsInnerStorage}
      * @memberof ListProjects200ResponseProjectsInner
      */
-    tripleCount: number;
+    storage: ListProjects200ResponseProjectsInnerStorage;
     /**
-     * 
-     * @type {number}
+     * False for the default project, My space, migration projects, and while `isMember` is false
+     * @type {boolean}
      * @memberof ListProjects200ResponseProjectsInner
      */
-    entityCount: number;
+    archivable: boolean;
+    /**
+     * When the rule for unused projects archives it, once its admins were told. Using the project clears it.
+     * @type {string}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    archivesAt: string | null;
+    /**
+     * True when the caller can open the project: a project member, an organization owner or admin, or an organization API key. False for a public project the caller is not a member of.
+     * @type {boolean}
+     * @memberof ListProjects200ResponseProjectsInner
+     */
+    isMember: boolean;
 }
 
 
 /**
  * @export
  */
+export const ListProjects200ResponseProjectsInnerIconEnum = {
+    Briefcase: 'briefcase',
+    Building: 'building',
+    Factory: 'factory',
+    Warehouse: 'warehouse',
+    Truck: 'truck',
+    Package: 'package',
+    Wrench: 'wrench',
+    Cog: 'cog',
+    Flask: 'flask',
+    Heart: 'heart',
+    Shield: 'shield',
+    Scale: 'scale',
+    Landmark: 'landmark',
+    Chart: 'chart',
+    Users: 'users',
+    Handshake: 'handshake',
+    Megaphone: 'megaphone',
+    Book: 'book',
+    File: 'file',
+    Database: 'database',
+    Server: 'server',
+    Code: 'code',
+    Rocket: 'rocket',
+    Lightbulb: 'lightbulb',
+    Globe: 'globe',
+    Leaf: 'leaf',
+    Zap: 'zap',
+    Star: 'star'
+} as const;
+export type ListProjects200ResponseProjectsInnerIconEnum = typeof ListProjects200ResponseProjectsInnerIconEnum[keyof typeof ListProjects200ResponseProjectsInnerIconEnum];
+
+/**
+ * @export
+ */
 export const ListProjects200ResponseProjectsInnerKindEnum = {
     Shared: 'shared',
-    Personal: 'personal'
+    Personal: 'personal',
+    Migration: 'migration',
+    Systems: 'systems'
 } as const;
 export type ListProjects200ResponseProjectsInnerKindEnum = typeof ListProjects200ResponseProjectsInnerKindEnum[keyof typeof ListProjects200ResponseProjectsInnerKindEnum];
+
+/**
+ * @export
+ */
+export const ListProjects200ResponseProjectsInnerVisibilityEnum = {
+    Private: 'private',
+    Public: 'public'
+} as const;
+export type ListProjects200ResponseProjectsInnerVisibilityEnum = typeof ListProjects200ResponseProjectsInnerVisibilityEnum[keyof typeof ListProjects200ResponseProjectsInnerVisibilityEnum];
 
 /**
  * @export
@@ -151,10 +266,18 @@ export function instanceOfListProjects200ResponseProjectsInner(value: object): v
     if (!('slug' in value) || value['slug'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('color' in value) || value['color'] === undefined) return false;
+    if (!('icon' in value) || value['icon'] === undefined) return false;
+    if (!('image' in value) || value['image'] === undefined) return false;
     if (!('organizationId' in value) || value['organizationId'] === undefined) return false;
+    if (!('visibility' in value) || value['visibility'] === undefined) return false;
     if (!('documentCount' in value) || value['documentCount'] === undefined) return false;
     if (!('tripleCount' in value) || value['tripleCount'] === undefined) return false;
     if (!('entityCount' in value) || value['entityCount'] === undefined) return false;
+    if (!('fingerprint' in value) || value['fingerprint'] === undefined) return false;
+    if (!('storage' in value) || value['storage'] === undefined) return false;
+    if (!('archivable' in value) || value['archivable'] === undefined) return false;
+    if (!('archivesAt' in value) || value['archivesAt'] === undefined) return false;
+    if (!('isMember' in value) || value['isMember'] === undefined) return false;
     return true;
 }
 
@@ -172,19 +295,28 @@ export function ListProjects200ResponseProjectsInnerFromJSONTyped(json: any, ign
         'slug': json['slug'],
         'name': json['name'],
         'color': json['color'],
+        'icon': json['icon'],
+        'image': json['image'],
         'organizationId': json['organizationId'],
         'externalId': json['externalId'] == null ? undefined : json['externalId'],
         'kind': json['kind'] == null ? undefined : json['kind'],
+        'visibility': json['visibility'],
         'extractionPurpose': json['extractionPurpose'] == null ? undefined : json['extractionPurpose'],
         'extractionInclude': json['extractionInclude'] == null ? undefined : json['extractionInclude'],
         'extractionSkip': json['extractionSkip'] == null ? undefined : json['extractionSkip'],
         'extractionGuidanceRevision': json['extractionGuidanceRevision'] == null ? undefined : json['extractionGuidanceRevision'],
         'entityMergeMode': json['entityMergeMode'] == null ? undefined : json['entityMergeMode'],
+        'neverArchive': json['neverArchive'] == null ? undefined : json['neverArchive'],
         'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
         'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
         'documentCount': json['documentCount'],
         'tripleCount': json['tripleCount'],
         'entityCount': json['entityCount'],
+        'fingerprint': (json['fingerprint'] == null ? null : (json['fingerprint'] as Array<any>).map(ListProjects200ResponseProjectsInnerFingerprintInnerFromJSON)),
+        'storage': ListProjects200ResponseProjectsInnerStorageFromJSON(json['storage']),
+        'archivable': json['archivable'],
+        'archivesAt': json['archivesAt'],
+        'isMember': json['isMember'],
     };
 }
 
@@ -203,19 +335,28 @@ export function ListProjects200ResponseProjectsInnerToJSONTyped(value?: ListProj
         'slug': value['slug'],
         'name': value['name'],
         'color': value['color'],
+        'icon': value['icon'],
+        'image': value['image'],
         'organizationId': value['organizationId'],
         'externalId': value['externalId'],
         'kind': value['kind'],
+        'visibility': value['visibility'],
         'extractionPurpose': value['extractionPurpose'],
         'extractionInclude': value['extractionInclude'],
         'extractionSkip': value['extractionSkip'],
         'extractionGuidanceRevision': value['extractionGuidanceRevision'],
         'entityMergeMode': value['entityMergeMode'],
+        'neverArchive': value['neverArchive'],
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
         'documentCount': value['documentCount'],
         'tripleCount': value['tripleCount'],
         'entityCount': value['entityCount'],
+        'fingerprint': (value['fingerprint'] == null ? null : (value['fingerprint'] as Array<any>).map(ListProjects200ResponseProjectsInnerFingerprintInnerToJSON)),
+        'storage': ListProjects200ResponseProjectsInnerStorageToJSON(value['storage']),
+        'archivable': value['archivable'],
+        'archivesAt': value['archivesAt'],
+        'isMember': value['isMember'],
     };
 }
 
