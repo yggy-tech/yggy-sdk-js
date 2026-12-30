@@ -44,6 +44,18 @@ export interface CreateProject201ResponseProject {
      */
     color: string;
     /**
+     * Shown in place of the initials; null shows the initials
+     * @type {string}
+     * @memberof CreateProject201ResponseProject
+     */
+    icon: CreateProject201ResponseProjectIconEnum | null;
+    /**
+     * Path of the uploaded image, shown before icon and initials; null without one
+     * @type {string}
+     * @memberof CreateProject201ResponseProject
+     */
+    image: string | null;
+    /**
      * 
      * @type {string}
      * @memberof CreateProject201ResponseProject
@@ -61,6 +73,12 @@ export interface CreateProject201ResponseProject {
      * @memberof CreateProject201ResponseProject
      */
     kind?: CreateProject201ResponseProjectKindEnum;
+    /**
+     * Who in the organization can see that this project exists. `private` (the default): only project members and organization owners and admins. `public`: every organization member sees its name in the project list, but only members can open it. A personal project (My space) is always `private`.
+     * @type {string}
+     * @memberof CreateProject201ResponseProject
+     */
+    visibility: CreateProject201ResponseProjectVisibilityEnum;
     /**
      * 
      * @type {string}
@@ -92,6 +110,12 @@ export interface CreateProject201ResponseProject {
      */
     entityMergeMode?: CreateProject201ResponseProjectEntityMergeModeEnum;
     /**
+     * True when the rule for unused projects never archives this one
+     * @type {boolean}
+     * @memberof CreateProject201ResponseProject
+     */
+    neverArchive?: boolean;
+    /**
      * 
      * @type {string}
      * @memberof CreateProject201ResponseProject
@@ -109,11 +133,57 @@ export interface CreateProject201ResponseProject {
 /**
  * @export
  */
+export const CreateProject201ResponseProjectIconEnum = {
+    Briefcase: 'briefcase',
+    Building: 'building',
+    Factory: 'factory',
+    Warehouse: 'warehouse',
+    Truck: 'truck',
+    Package: 'package',
+    Wrench: 'wrench',
+    Cog: 'cog',
+    Flask: 'flask',
+    Heart: 'heart',
+    Shield: 'shield',
+    Scale: 'scale',
+    Landmark: 'landmark',
+    Chart: 'chart',
+    Users: 'users',
+    Handshake: 'handshake',
+    Megaphone: 'megaphone',
+    Book: 'book',
+    File: 'file',
+    Database: 'database',
+    Server: 'server',
+    Code: 'code',
+    Rocket: 'rocket',
+    Lightbulb: 'lightbulb',
+    Globe: 'globe',
+    Leaf: 'leaf',
+    Zap: 'zap',
+    Star: 'star'
+} as const;
+export type CreateProject201ResponseProjectIconEnum = typeof CreateProject201ResponseProjectIconEnum[keyof typeof CreateProject201ResponseProjectIconEnum];
+
+/**
+ * @export
+ */
 export const CreateProject201ResponseProjectKindEnum = {
     Shared: 'shared',
-    Personal: 'personal'
+    Personal: 'personal',
+    Migration: 'migration',
+    Systems: 'systems'
 } as const;
 export type CreateProject201ResponseProjectKindEnum = typeof CreateProject201ResponseProjectKindEnum[keyof typeof CreateProject201ResponseProjectKindEnum];
+
+/**
+ * @export
+ */
+export const CreateProject201ResponseProjectVisibilityEnum = {
+    Private: 'private',
+    Public: 'public'
+} as const;
+export type CreateProject201ResponseProjectVisibilityEnum = typeof CreateProject201ResponseProjectVisibilityEnum[keyof typeof CreateProject201ResponseProjectVisibilityEnum];
 
 /**
  * @export
@@ -133,7 +203,10 @@ export function instanceOfCreateProject201ResponseProject(value: object): value 
     if (!('slug' in value) || value['slug'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('color' in value) || value['color'] === undefined) return false;
+    if (!('icon' in value) || value['icon'] === undefined) return false;
+    if (!('image' in value) || value['image'] === undefined) return false;
     if (!('organizationId' in value) || value['organizationId'] === undefined) return false;
+    if (!('visibility' in value) || value['visibility'] === undefined) return false;
     return true;
 }
 
@@ -151,14 +224,18 @@ export function CreateProject201ResponseProjectFromJSONTyped(json: any, ignoreDi
         'slug': json['slug'],
         'name': json['name'],
         'color': json['color'],
+        'icon': json['icon'],
+        'image': json['image'],
         'organizationId': json['organizationId'],
         'externalId': json['externalId'] == null ? undefined : json['externalId'],
         'kind': json['kind'] == null ? undefined : json['kind'],
+        'visibility': json['visibility'],
         'extractionPurpose': json['extractionPurpose'] == null ? undefined : json['extractionPurpose'],
         'extractionInclude': json['extractionInclude'] == null ? undefined : json['extractionInclude'],
         'extractionSkip': json['extractionSkip'] == null ? undefined : json['extractionSkip'],
         'extractionGuidanceRevision': json['extractionGuidanceRevision'] == null ? undefined : json['extractionGuidanceRevision'],
         'entityMergeMode': json['entityMergeMode'] == null ? undefined : json['entityMergeMode'],
+        'neverArchive': json['neverArchive'] == null ? undefined : json['neverArchive'],
         'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
         'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
     };
@@ -179,14 +256,18 @@ export function CreateProject201ResponseProjectToJSONTyped(value?: CreateProject
         'slug': value['slug'],
         'name': value['name'],
         'color': value['color'],
+        'icon': value['icon'],
+        'image': value['image'],
         'organizationId': value['organizationId'],
         'externalId': value['externalId'],
         'kind': value['kind'],
+        'visibility': value['visibility'],
         'extractionPurpose': value['extractionPurpose'],
         'extractionInclude': value['extractionInclude'],
         'extractionSkip': value['extractionSkip'],
         'extractionGuidanceRevision': value['extractionGuidanceRevision'],
         'entityMergeMode': value['entityMergeMode'],
+        'neverArchive': value['neverArchive'],
         'createdAt': value['createdAt'],
         'updatedAt': value['updatedAt'],
     };

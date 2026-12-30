@@ -37,6 +37,12 @@ export interface CreateProjectRequest {
      * @memberof CreateProjectRequest
      */
     color?: CreateProjectRequestColorEnum;
+    /**
+     * Icon shown in place of the initials
+     * @type {string}
+     * @memberof CreateProjectRequest
+     */
+    icon?: CreateProjectRequestIconEnum;
 }
 
 
@@ -52,9 +58,47 @@ export const CreateProjectRequestColorEnum = {
     Rose: 'rose',
     Indigo: 'indigo',
     Gold: 'gold',
-    Coral: 'coral'
+    Coral: 'coral',
+    Green: 'green',
+    Plum: 'plum',
+    Blue: 'blue'
 } as const;
 export type CreateProjectRequestColorEnum = typeof CreateProjectRequestColorEnum[keyof typeof CreateProjectRequestColorEnum];
+
+/**
+ * @export
+ */
+export const CreateProjectRequestIconEnum = {
+    Briefcase: 'briefcase',
+    Building: 'building',
+    Factory: 'factory',
+    Warehouse: 'warehouse',
+    Truck: 'truck',
+    Package: 'package',
+    Wrench: 'wrench',
+    Cog: 'cog',
+    Flask: 'flask',
+    Heart: 'heart',
+    Shield: 'shield',
+    Scale: 'scale',
+    Landmark: 'landmark',
+    Chart: 'chart',
+    Users: 'users',
+    Handshake: 'handshake',
+    Megaphone: 'megaphone',
+    Book: 'book',
+    File: 'file',
+    Database: 'database',
+    Server: 'server',
+    Code: 'code',
+    Rocket: 'rocket',
+    Lightbulb: 'lightbulb',
+    Globe: 'globe',
+    Leaf: 'leaf',
+    Zap: 'zap',
+    Star: 'star'
+} as const;
+export type CreateProjectRequestIconEnum = typeof CreateProjectRequestIconEnum[keyof typeof CreateProjectRequestIconEnum];
 
 
 /**
@@ -79,6 +123,7 @@ export function CreateProjectRequestFromJSONTyped(json: any, ignoreDiscriminator
         'name': json['name'],
         'slug': json['slug'],
         'color': json['color'] == null ? undefined : json['color'],
+        'icon': json['icon'] == null ? undefined : json['icon'],
     };
 }
 
@@ -96,6 +141,7 @@ export function CreateProjectRequestToJSONTyped(value?: CreateProjectRequest | n
         'name': value['name'],
         'slug': value['slug'],
         'color': value['color'],
+        'icon': value['icon'],
     };
 }
 

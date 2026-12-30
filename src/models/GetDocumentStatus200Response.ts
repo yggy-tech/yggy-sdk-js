@@ -50,6 +50,12 @@ export interface GetDocumentStatus200Response {
      * @type {string}
      * @memberof GetDocumentStatus200Response
      */
+    documentStatus?: GetDocumentStatus200ResponseDocumentStatusEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetDocumentStatus200Response
+     */
     message?: string;
     /**
      * 
@@ -81,6 +87,12 @@ export interface GetDocumentStatus200Response {
      * @memberof GetDocumentStatus200Response
      */
     awaitingOntologyReview?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetDocumentStatus200Response
+     */
+    awaitingGraph?: boolean;
     /**
      * 
      * @type {string}
@@ -135,6 +147,12 @@ export interface GetDocumentStatus200Response {
      * @memberof GetDocumentStatus200Response
      */
     triplesExtracted?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetDocumentStatus200Response
+     */
+    outcome?: GetDocumentStatus200ResponseOutcomeEnum;
     /**
      * 
      * @type {number}
@@ -195,6 +213,17 @@ export interface GetDocumentStatus200Response {
 /**
  * @export
  */
+export const GetDocumentStatus200ResponseDocumentStatusEnum = {
+    Pending: 'PENDING',
+    Processing: 'PROCESSING',
+    Completed: 'COMPLETED',
+    Failed: 'FAILED'
+} as const;
+export type GetDocumentStatus200ResponseDocumentStatusEnum = typeof GetDocumentStatus200ResponseDocumentStatusEnum[keyof typeof GetDocumentStatus200ResponseDocumentStatusEnum];
+
+/**
+ * @export
+ */
 export const GetDocumentStatus200ResponseStatusEnum = {
     Pending: 'pending',
     Running: 'running',
@@ -202,6 +231,14 @@ export const GetDocumentStatus200ResponseStatusEnum = {
     Failed: 'failed'
 } as const;
 export type GetDocumentStatus200ResponseStatusEnum = typeof GetDocumentStatus200ResponseStatusEnum[keyof typeof GetDocumentStatus200ResponseStatusEnum];
+
+/**
+ * @export
+ */
+export const GetDocumentStatus200ResponseOutcomeEnum = {
+    Unchanged: 'unchanged'
+} as const;
+export type GetDocumentStatus200ResponseOutcomeEnum = typeof GetDocumentStatus200ResponseOutcomeEnum[keyof typeof GetDocumentStatus200ResponseOutcomeEnum];
 
 /**
  * @export
@@ -247,12 +284,14 @@ export function GetDocumentStatus200ResponseFromJSONTyped(json: any, ignoreDiscr
         'documentId': json['documentId'],
         'step': json['step'] == null ? undefined : json['step'],
         'progress': json['progress'],
+        'documentStatus': json['documentStatus'] == null ? undefined : json['documentStatus'],
         'message': json['message'] == null ? undefined : json['message'],
         'paused': json['paused'] == null ? undefined : json['paused'],
         'completed': json['completed'],
         'failed': json['failed'],
         'stored': json['stored'] == null ? undefined : json['stored'],
         'awaitingOntologyReview': json['awaitingOntologyReview'] == null ? undefined : json['awaitingOntologyReview'],
+        'awaitingGraph': json['awaitingGraph'] == null ? undefined : json['awaitingGraph'],
         'ontologyReviewId': json['ontologyReviewId'] == null ? undefined : json['ontologyReviewId'],
         'ontologyProposalCount': json['ontologyProposalCount'] == null ? undefined : json['ontologyProposalCount'],
         'error': json['error'] == null ? undefined : json['error'],
@@ -262,6 +301,7 @@ export function GetDocumentStatus200ResponseFromJSONTyped(json: any, ignoreDiscr
         'workflowError': json['workflowError'] == null ? undefined : json['workflowError'],
         'retryable': json['retryable'] == null ? undefined : json['retryable'],
         'triplesExtracted': json['triplesExtracted'] == null ? undefined : json['triplesExtracted'],
+        'outcome': json['outcome'] == null ? undefined : json['outcome'],
         'inputTokens': json['inputTokens'] == null ? undefined : json['inputTokens'],
         'outputTokens': json['outputTokens'] == null ? undefined : json['outputTokens'],
         'extractionTier': json['extractionTier'] == null ? undefined : json['extractionTier'],
@@ -288,12 +328,14 @@ export function GetDocumentStatus200ResponseToJSONTyped(value?: GetDocumentStatu
         'documentId': value['documentId'],
         'step': value['step'],
         'progress': value['progress'],
+        'documentStatus': value['documentStatus'],
         'message': value['message'],
         'paused': value['paused'],
         'completed': value['completed'],
         'failed': value['failed'],
         'stored': value['stored'],
         'awaitingOntologyReview': value['awaitingOntologyReview'],
+        'awaitingGraph': value['awaitingGraph'],
         'ontologyReviewId': value['ontologyReviewId'],
         'ontologyProposalCount': value['ontologyProposalCount'],
         'error': value['error'],
@@ -303,6 +345,7 @@ export function GetDocumentStatus200ResponseToJSONTyped(value?: GetDocumentStatu
         'workflowError': value['workflowError'],
         'retryable': value['retryable'],
         'triplesExtracted': value['triplesExtracted'],
+        'outcome': value['outcome'],
         'inputTokens': value['inputTokens'],
         'outputTokens': value['outputTokens'],
         'extractionTier': value['extractionTier'],
